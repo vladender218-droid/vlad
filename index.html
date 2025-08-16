@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pershin Vladislav — AI разработчик</title>
+<meta name="description" content="Официальный сайт Pershin Vladislav Sergeevich: AI-разработчик, мини-проекты, ИИ-песочница и контакты.">
+<style>
+/* ====== ПАЛИТРА / ТЕМА ====== */
+:root{
+  --bg: #090e16;
+  --panel: #0f1624;
+  --muted: #b6c3e1;
+  --ink: #eaf1ff;
+  --blue: #2f7bff;
+  --cyan: #00d4ff;
+  --gold: #f4c542;
+  --danger:#ff4d6d; --ok:#19c37d;
+  --radius: 18px;
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",Arial,"Apple Color Emoji","Segoe UI Emoji";
+  overflow-x:hidden;
+}
+
+/* ====== ФОН: частицы + параллакс ====== */
+#bg, #stars, #glow {
+  position:fixed; inset:0; z-index:-3;
+}
+#bg{ background: radial-gradient(1200px 700px at 10% 10%, rgba(47,123,255,.18), transparent 60%),
+                      radial-gradient(1400px 800px at 90% 90%, rgba(244,197,66,.14), transparent 60%),
+                      linear-gradient(180deg, #080c13, #0a0f18); }
+#stars{ z-index:-2; }
+#glow{ z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.4 }
+
+/* ====== НАВИГАЦИЯ ====== */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(8px);
+  background:linear-gradient(180deg, rgba(15,22,36,.85), rgba(15,22,36,.45));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{
+  max-width:1200px; margin:auto; padding:12px 20px;
+  display:flex; align-items:center; gap:18px;
+}
+.brand{
+  display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); font-weight:800;
+}
+.brand .mark{
+  width:30px;height:30px;border-radius:9px;
+  background:conic-gradient(from 210deg, var(--gold), #ff9d00, var(--blue), #1e56d6, var(--gold));
+  box-shadow:0 0 26px rgba(244,197,66,.45);
+}
+.navlinks{ display:flex; gap:16px; margin-left:auto; }
+.navlinks a{ color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:10px }
+.navlinks a:hover{ color:var(--ink); background:rgba(255,255,255,.07) }
+.cta{
+  text-decoration:none; color:#121622; font-weight:800;
+  background:linear-gradient(90deg,var(--gold),#ff9d00);
+  padding:10px 14px; border-radius:12px; margin-left:8px;
+  box-shadow:0 10px 24px rgba(244,197,66,.35);
+}
+.burger{ display:none; margin-left:auto; font-size:22px; color:var(--ink); background:none;border:0 }
+
+/* ====== HERO ====== */
+.hero{
+  max-width:1200px; margin:40px auto; padding:0 20px;
+  display:grid; grid-template-columns:1.1fr .9fr; gap:22px;
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow);
+}
+.intro{ padding:26px; position:relative; overflow:hidden }
+.badge{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.12); color:var(--muted); background:rgba(255,255,255,.03); font-size:13px }
+h1{ margin:12px 0 6px; font-size:44px; line-height:1.15; letter-spacing:.3px }
+.role{ color:var(--gold); font-weight:900 }
+.slogan{ color:var(--muted); margin:14px 0 18px; max-width:60ch }
+.quick{ display:flex; flex-wrap:wrap; gap:10px }
+.quick a{ text-decoration:none;color:var(--ink); background:linear-gradient(180deg,#1a2234,#141b2b);
+  border:1px solid rgba(255,255,255,.08); padding:10px 14px; border-radius:12px }
+.photo{ min-height:320px; display:flex; align-items:center; justify-content:center; padding:18px }
+.avatar{
+  width:100%; max-width:420px; aspect-ratio:1/1; border-radius:22px;
+  background: radial-gradient(120% 120% at 0% 0%, rgba(47,123,255,.45), transparent 60%),
+              radial-gradient(140% 140% at 100% 100%, rgba(244,197,66,.35), transparent 50%),
+              linear-gradient(180deg,#0c1524,#0b111d);
+  border:1px dashed rgba(255,255,255,.14); display:grid; place-items:center; color:var(--muted);
+}
+
+/* ====== СЕКЦИИ ====== */
+.section{ max-width:1200px; margin:80px auto; padding:0 20px }
+.section h2{ font-size:32px; letter-spacing:.4px; margin:0 0 18px }
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:18px }
+.tile{ grid-column:span 6; }
+.tile.full{ grid-column:1/-1 }
+.panel{
+  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px; box-shadow:var(--shadow)
+}
+.kv{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px }
+.pill{ padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03); color:var(--muted); font-size:14px }
+
+/* ====== ИИ-ПЕСОЧНИЦА ====== */
+#ai-box .panel{ padding:0; overflow:hidden }
+#ai-box header{ display:flex; align-items:center; gap:10px; padding:14px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg, rgba(47,123,255,.15), rgba(47,123,255,.06)) }
+#ai-box header strong{ color:#e7f3ff }
+.io{ display:grid; grid-template-columns:1.2fr .8fr }
+#ai-in,#ai-out{ padding:16px }
+#ai-in textarea{
+  width:100%; min-height:170px; resize:vertical; padding:14px 16px; border-radius:12px;
+  background:#0e1522; color:var(--ink); border:1px solid rgba(255,255,255,.12)
+}
+.row{ display:flex; gap:10px; margin-top:10px }
+.btn{ cursor:pointer; border:none; padding:10px 14px; border-radius:10px; font-weight:800;
+  background:linear-gradient(90deg,var(--blue),#1c5de0); color:white; box-shadow:0 10px 24px rgba(47,123,255,.35) }
+.btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,.15) }
+.mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space:pre-wrap }
+
+/* ====== МИНИ-ИГРА ====== */
+#game .panel{ padding:0; overflow:hidden }
+#game-ui{ display:flex; align-items:center; justify-content:space-between; padding:10px 14px;
+  border-bottom:1px solid rgba(255,255,255,.08) }
+#game canvas{ display:block; width:100%; height:420px; background:#0b1220 }
+
+/* ====== КОНТАКТЫ ====== */
+form.contact{ display:grid; gap:12px }
+input, textarea{
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+  background:#0e1522; color:var(--ink)
+}
+input::placeholder, textarea::placeholder{ color:#7f93b8 }
+.note{ color:var(--muted); font-size:14px }
+.success{ color:var(--ok) } .error{ color:var(--danger) }
+
+/* ====== ФУТЕР ====== */
+footer{
+  margin-top:90px; padding:28px 20px; border-top:1px solid rgba(255,255,255,.06);
+  color:var(--muted); text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,.02), transparent)
+}
+
+/* ====== АДАПТИВ ====== */
+@media (max-width:980px){
+  .burger{ display:block }
+  .navlinks{ display:none }
+  .hero{ grid-template-columns:1fr }
+  .grid{ grid-template-columns:1fr }
+  .tile{ grid-column:1/-1 }
+  .io{ grid-template-columns:1fr }
+}
+</style>
+</head>
+<body>
+
+<!-- Фон -->
+<canvas id="stars"></canvas>
+<canvas id="glow"></canvas>
+<div id="bg"></div>
+
+<!-- Навигация -->
+<header>
+  <div class="nav">
+    <a class="brand" href="#home"><span class="mark"></span> Vlad Pershin</a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#ai">ИИ-песочница</a>
+      <a href="#game">Мини-игра</a>
+      <a href="#contact">Контакты</a>
+      <a class="cta" href="https://t.me/vr_8kk" target="_blank" rel="noopener">Написать в Telegram</a>
+    </nav>
+    <button class="burger" id="burger">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="card intro">
+      <span class="badge">🛠️ Добро пожаловать в мастерскую</span>
+      <h1>Pershin Vladislav Sergeevich<br><span class="role">AI разработчик</span></h1>
+      <p class="slogan">«Лучше забитый шуруп молотком, чем закрученный гвоздь шуруповёртом» — шутка-девиз про смекалку и нестандартные решения 🙂</p>
+      <p>Привет! Я Влад, мне 20. Здесь я собираю эксперименты с искусственным интеллектом, полезные инструменты и забавные прототипы.
+         Учусь в Украине на эколога (3 курс), параллельно развиваюсь в AI и делаю ботов/сервисы.</p>
+      <div class="quick">
+        <a href="#ai">⚡ ИИ-песочница</a>
+        <a href="#game">🕹️ Мини-игра</a>
+        <a href="#contact">📨 Связаться</a>
+      </div>
+    </div>
+    <div class="card photo">
+      <div class="avatar">
+        <div>
+          <strong style="font-size:18px">Здесь будет твоё фото</strong>
+          <div style="color:var(--muted); font-size:14px; margin-top:6px">
+            (добавим позже — квадрат 800×800)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОБО МНЕ / НАВЫКИ -->
+  <section class="section" id="about">
+    <h2>Обо мне</h2>
+    <div class="grid">
+      <div class="tile">
+        <div class="panel">
+          <p>Учусь на высшем образовании в Украине, специальность — <b>Эколог</b> (3 курс).
+            Люблю строить вещи с ИИ — от Telegram-ботов до мини-инструментов на сайте. 
+            Открыт к коллаборациям и интересным задачам.</p>
+          <p class="note">Цель — собрать сильное портфолио и запустить полезные продукты.</p>
+        </div>
+      </div>
+      <div class="tile" id="skills">
+        <div class="panel">
+          <b>Интересы и стек:</b>
+          <div class="kv">
+            <span class="pill">Python</span><span class="pill">LLM / Prompt</span>
+            <span class="pill">Telegram Bot API</span><span class="pill">Stable Diffusion</span>
+            <span class="pill">HTML/CSS/JS</span><span class="pill">Автоматизация</span>
+            <span class="pill">AI-поиск</span><span class="pill">Экология 🌿</span>
+          </div>
+        </div>
+      </div>
+      <div class="tile full" id="projects">
+        <div class="panel">
+          <b>Проекты и планы:</b>
+          <ul>
+            <li><b>София</b> — Telegram-ассистент (локальная модель → онлайн-интеграция).</li>
+            <li><b>Image Gen Microservice</b> — мост к Stable Diffusion WebUI для бота.</li>
+            <li><b>Mini Game Hub</b> — набор мини-игр в браузере (без рекламы).</li>
+          </ul>
+          <p class="note">Будет пополняться. Ссылки добавим по мере публикации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИИ-ПЕСОЧНИЦА -->
+  <section class="section" id="ai">
+    <h2>ИИ-песочница (прототип)</h2>
+    <div class="grid">
+      <div class="tile full" id="ai-box">
+        <div class="panel">
+          <header>
+            <strong>🔍 Поисковая система ИИ</strong>
+            <span class="note" style="margin-left:8px">— сейчас офлайн-заглушка. Позже подключим бэкенд (LM Studio/бот).</span>
+          </header>
+          <div class="io">
+            <div id="ai-in">
+              <label for="q">Запрос</label>
+              <textarea id="q" placeholder="Например: «Как подключить локальную модель к Telegram-боту?»"></textarea>
+              <div class="row">
+                <button class="btn" id="ask">Смоделировать ответ</button>
+                <button class="btn ghost" id="clear">Очистить</button>
+              </div>
+              <p class="note" style="margin-top:10px">Позже заменим на реальный API: LM Studio (`/v1/chat/completions`) или твой backend (FastAPI).</p>
+            </div>
+            <div id="ai-out">
+              <label>Ответ</label>
+              <div id="answer" class="mono" style="min-height:180px; background:#0e1522; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МИНИ-ИГРА -->
+  <section class="section" id="game">
+    <h2>Мини-игра: «Avoid the Blocks»</h2>
+    <div class="grid">
+      <div class="tile full">
+        <div class="panel">
+          <div id="game-ui">
+            <div class="note">Управление: ⬅️ ➡️ | цель — избегать падающих квадратиков</div>
+            <div class="note">Счёт: <b id="score">0</b></div>
+          </div>
+          <canvas id="game-canvas" width="1200" height="420" aria-label="mini-game canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="section" id="contact">
+    <h2>Контакты</h2>
+    <div class="grid">
+      <div class="tile">
+        <div class="panel">
+          <p><b>Telegram:</b> <a href="https://t.me/vr_8kk" target="_blank" rel="noopener">@vr_8kk</a></p>
+          <p><b>Почта:</b> <a href="mailto:Vladender218@gmail.com">Vladender218@gmail.com</a></p>
+          <p><b>Instagram:</b> <a href="https://www.instagram.com/vr_8kk?igsh=Z2phajdoY3Y4YTho&utm_source=qr" target="_blank" rel="noopener">@vr_8kk</a></p>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="panel">
+          <form class="contact" id="contact-form">
+            <input required id="name" placeholder="Ваше имя">
+            <input required type="email" id="email" placeholder="Email">
+            <textarea required id="msg" rows="5" placeholder="Сообщение"></textarea>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+              <button class="btn" type="submit">Отправить</button>
+              <span class="note">Сейчас отправка через <b>mailto</b>. Позже подключим Formspree/бэкенд.</span>
+            </div>
+            <div id="form-status" class="note"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Vlad Pershin — AI разработчик. Чёрный • Синий • Золото ✨
+</footer>
+
+<script>
+/* ====== Мобильное меню ====== */
+const burger = document.getElementById('burger');
+const navlinks = document.getElementById('navlinks');
+burger?.addEventListener('click', ()=> {
+  const isShown = navlinks.style.display === 'flex';
+  navlinks.style.display = isShown ? 'none' : 'flex';
+});
+
+/* ====== Анимированные “звёзды” + сияние ====== */
+(function(){
+  const stars = document.getElementById('stars');
+  const glow = document.getElementById('glow');
+  const cs = stars.getContext('2d');
+  const cg = glow.getContext('2d');
+  let w,h,dpr; const N=140; let P=[];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = stars.width = glow.width  = Math.floor(innerWidth*dpr);
+    h = stars.height= glow.height = Math.floor(innerHeight*dpr);
+    stars.style.width = glow.style.width = innerWidth+'px';
+    stars.style.height= glow.style.height= innerHeight+'px';
+    spawn();
+    drawGlow();
+  }
+  function drawGlow(){
+    cg.clearRect(0,0,w,h);
+    const g=cg.createRadialGradient(w*.8,h*.2,20, w*.8,h*.2, Math.max(w,h)*.8);
+    g.addColorStop(0,'rgba(47,123,255,.35)');
+    g.addColorStop(0.5,'rgba(0,212,255,.15)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    cg.fillStyle=g; cg.fillRect(0,0,w,h);
+  }
+  function rnd(a,b){ return Math.random()*(b-a)+a }
+  function spawn(){
+    P=[];
+    for(let i=0;i<N;i++){
+      P.push({x:rnd(0,w), y:rnd(0,h), r:rnd(0.6,2.2), a:rnd(.2,.9), vx:rnd(-.05,.05), vy:rnd(.05,.25)});
+    }
+  }
+  function tick(){
+    cs.clearRect(0,0,w,h);
+    for(const p of P){
+      p.x+=p.vx; p.y+=p.vy; if(p.y>h){p.y=-10; p.x=rnd(0,w)}
+      cs.globalAlpha=p.a;
+      cs.fillStyle='#eaf1ff';
+      cs.fillRect(p.x,p.y,p.r,p.r);
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize',resize); resize(); tick();
+})();
+
+/* ====== ИИ-песочница (заглушка) ====== */
+(function(){
+  const ask = document.getElementById('ask');
+  const clr = document.getElementById('clear');
+  const q = document.getElementById('q');
+  const out = document.getElementById('answer');
+  const templates = [
+`План интеграции:
+1) LM Studio локально → включить API на http://127.0.0.1:1234/v1
+2) Бэкенд FastAPI: /chat, /search, очередь задач
+3) Telegram-бот: python-telegram-bot; хранить токены в .env
+4) Генерация изображений: мост к SD WebUI (HTTP)`,
+`Mac M1:
+• Включить MPS (GPU)
+• SDXL: 640×640, 18–24 steps, CFG≈6–7
+• Для скорости — SD1.5 (Juggernaut v8 / Realistic Vision)`,
+`Советы по подсказкам:
+• Системный промпт: стиль, роль
+• Сохраняй контекст последних 8–10 сообщений
+• Логи → улучшение промптов`
+  ];
+  function fakeAnswer(text){
+    const i = Math.floor(Math.random()*templates.length);
+    return `Запрос: ${text.trim()}\n\n${templates[i]}`;
+  }
+  ask.onclick = ()=>{
+    if(!q.value.trim()){ out.textContent='Напиши запрос — я сгенерирую черновой ответ. Позже подключим настоящий API.'; return; }
+    out.textContent='Думаю...';
+    setTimeout(()=> out.textContent = fakeAnswer(q.value), 450);
+  };
+  clr.onclick = ()=>{ q.value=''; out.textContent=''; };
+})();
+
+/* ====== Мини-игра ====== */
+(function(){
+  const cnv = document.getElementById('game-canvas');
+  const ctx = cnv.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  let w=cnv.width, h=cnv.height;
+  const player = { x:w/2, y:h-50, r:14, speed:5 };
+  let keys=new Set(), blocks=[], score=0, alive=true, lastSpawn=0;
+
+  addEventListener('keydown', e=> keys.add(e.key));
+  addEventListener('keyup', e=> keys.delete(e.key));
+
+  function spawn(){
+    const s = 18 + Math.random()*18;
+    blocks.push({ x: Math.random()*(w-s*2)+s, y:-s, s, vy:1.4+Math.random()*2.4,
+      color: Math.random()<.15 ? '#f4c542' : 'rgba(47,123,255,.85)' });
+  }
+  function reset(){ blocks=[]; score=0; alive=true; player.x=w/2; player.y=h-50; }
+  function loop(ts){
+    if(!alive){
+      ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle='#fff'; ctx.font='700 26px Inter';
+      ctx.fillText('Игра окончена! Нажми R для рестарта', 28, 50);
+      requestAnimationFrame(loop); return;
+    }
+    ctx.clearRect(0,0,w,h);
+    if(keys.has('ArrowLeft')) player.x-=player.speed;
+    if(keys.has('ArrowRight')) player.x+=player.speed;
+    player.x=Math.max(player.r, Math.min(w-player.r, player.x));
+    if(ts-lastSpawn>450){ spawn(); lastSpawn=ts; }
+
+    for(const b of blocks){
+      b.y += b.vy;
+      ctx.fillStyle=b.color; ctx.fillRect(b.x-b.s, b.y-b.s, b.s*2, b.s*2);
+      const dx=Math.abs(player.x-b.x), dy=Math.abs(player.y-b.y);
+      if(dx<player.r+b.s && dy<player.r+b.s){ alive=false; }
+    }
+    blocks = blocks.filter(b=> b.y<h+b.s);
+    score += .5; scoreEl.textContent = Math.floor(score);
+    ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI*2); ctx.fillStyle='#00d4ff'; ctx.fill();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='r') reset(); });
+})();
+
+/* ====== Контактная форма (mailto) ====== */
+(function(){
+  const f=document.getElementById('contact-form');
+  const st=document.getElementById('form-status');
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const msg=document.getElementById('msg').value.trim();
+    if(!name||!email||!msg){ st.textContent='Заполни все поля'; st.className='error'; return; }
+    const mailto = `mailto:Vladender218@gmail.com?subject=Сообщение с сайта от ${encodeURIComponent(name)}&body=${encodeURIComponent(msg+'\n\nКонтакт: '+email)}`;
+    window.location.href=mailto; st.textContent='Открываю почтовый клиент…'; st.className='success';
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
