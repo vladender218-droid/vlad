@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pershin Vladislav — AI разработчик</title>
 <meta name="description" content="Официальный сайт Pershin Vladislav Sergeevich: AI-разработчик, мини-проекты, ИИ-песочница и контакты.">
+
+<!-- highlight.js (подсветка кода в ответах ИИ) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark-dimmed.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/common.min.js"></script>
+
 <style>
 /* ====== ПАЛИТРА / ТЕМА ====== */
 :root{
@@ -28,12 +34,11 @@ body{
 }
 
 /* ====== ФОН: частицы + параллакс ====== */
-#bg, #stars, #glow {
-  position:fixed; inset:0; z-index:-3;
-}
-#bg{ background: radial-gradient(1200px 700px at 10% 10%, rgba(47,123,255,.18), transparent 60%),
-                      radial-gradient(1400px 800px at 90% 90%, rgba(244,197,66,.14), transparent 60%),
-                      linear-gradient(180deg, #080c13, #0a0f18); }
+#bg, #stars, #glow { position:fixed; inset:0; z-index:-3; }
+#bg{ background:
+  radial-gradient(1200px 700px at 10% 10%, rgba(47,123,255,.18), transparent 60%),
+  radial-gradient(1400px 800px at 90% 90%, rgba(244,197,66,.14), transparent 60%),
+  linear-gradient(180deg, #080c13, #0a0f18); }
 #stars{ z-index:-2; }
 #glow{ z-index:-1; pointer-events:none; mix-blend-mode:screen; opacity:.4 }
 
@@ -48,9 +53,7 @@ header{
   max-width:1200px; margin:auto; padding:12px 20px;
   display:flex; align-items:center; gap:18px;
 }
-.brand{
-  display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); font-weight:800;
-}
+.brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); font-weight:800; }
 .brand .mark{
   width:30px;height:30px;border-radius:9px;
   background:conic-gradient(from 210deg, var(--gold), #ff9d00, var(--blue), #1e56d6, var(--gold));
@@ -88,11 +91,14 @@ h1{ margin:12px 0 6px; font-size:44px; line-height:1.15; letter-spacing:.3px }
 .photo{ min-height:320px; display:flex; align-items:center; justify-content:center; padding:18px }
 .avatar{
   width:100%; max-width:420px; aspect-ratio:1/1; border-radius:22px;
-  background: radial-gradient(120% 120% at 0% 0%, rgba(47,123,255,.45), transparent 60%),
-              radial-gradient(140% 140% at 100% 100%, rgba(244,197,66,.35), transparent 50%),
-              linear-gradient(180deg,#0c1524,#0b111d);
-  border:1px dashed rgba(255,255,255,.14); display:grid; place-items:center; color:var(--muted);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(47,123,255,.45), transparent 60%),
+    radial-gradient(140% 140% at 100% 100%, rgba(244,197,66,.35), transparent 50%),
+    linear-gradient(180deg,#0c1524,#0b111d);
+  border:1px dashed rgba(255,255,255,.14);
+  display:grid; place-items:center; color:var(--muted); overflow:hidden;
 }
+.avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
 
 /* ====== СЕКЦИИ ====== */
 .section{ max-width:1200px; margin:80px auto; padding:0 20px }
@@ -108,7 +114,7 @@ h1{ margin:12px 0 6px; font-size:44px; line-height:1.15; letter-spacing:.3px }
 .pill{ padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
   background:rgba(255,255,255,.03); color:var(--muted); font-size:14px }
 
-/* ====== ИИ-ПЕСОЧНИЦА ====== */
+/* ====== ИИ-ПЕСОЧНИЦА (чат-пузырьки) ====== */
 #ai-box .panel{ padding:0; overflow:hidden }
 #ai-box header{ display:flex; align-items:center; gap:10px; padding:14px 16px;
   border-bottom:1px solid rgba(255,255,255,.08);
@@ -116,13 +122,30 @@ h1{ margin:12px 0 6px; font-size:44px; line-height:1.15; letter-spacing:.3px }
 #ai-box header strong{ color:#e7f3ff }
 .io{ display:grid; grid-template-columns:1.2fr .8fr }
 #ai-in,#ai-out{ padding:16px }
-#ai-in textarea{
-  width:100%; min-height:170px; resize:vertical; padding:14px 16px; border-radius:12px;
-  background:#0e1522; color:var(--ink); border:1px solid rgba(255,255,255,.12)
+
+#thread{
+  height:260px; overflow:auto; display:flex; flex-direction:column; gap:10px;
+  padding:12px; border:1px solid rgba(255,255,255,.12); border-radius:12px; background:#0e1522;
 }
+.msg{ display:flex; gap:10px; }
+.msg.user{ justify-content:flex-end;}
+.bubble{
+  max-width:min(85%,680px); padding:10px 12px; border-radius:14px; line-height:1.45;
+  border:1px solid #1c2753; background:#0f1530; color:var(--ink); white-space:pre-wrap; word-break:break-word;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.msg.user .bubble{ background:#17204a; border-color:#24307a }
+.typing .dot{ display:inline-block; width:6px; height:6px; border-radius:50%; background:#a5b4fc; margin-right:4px; animation:b 0.9s infinite; opacity:.7 }
+.typing .dot:nth-child(2){animation-delay:.15s} .typing .dot:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.bubble pre{ margin:8px 0; }
+
+/* ввод */
+#q{ width:100%; min-height:100px; resize:vertical; padding:14px 16px; border-radius:12px; background:#0e1522; color:var(--ink); border:1px solid rgba(255,255,255,.12) }
 .row{ display:flex; gap:10px; margin-top:10px }
 .btn{ cursor:pointer; border:none; padding:10px 14px; border-radius:10px; font-weight:800;
   background:linear-gradient(90deg,var(--blue),#1c5de0); color:white; box-shadow:0 10px 24px rgba(47,123,255,.35) }
+.btn:disabled{ opacity:.65; filter:grayscale(.2); cursor:not-allowed }
 .btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,.15) }
 .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space:pre-wrap }
 
@@ -131,6 +154,12 @@ h1{ margin:12px 0 6px; font-size:44px; line-height:1.15; letter-spacing:.3px }
 #game-ui{ display:flex; align-items:center; justify-content:space-between; padding:10px 14px;
   border-bottom:1px solid rgba(255,255,255,.08) }
 #game canvas{ display:block; width:100%; height:420px; background:#0b1220 }
+#touch-ctrl{ display:flex; justify-content:center; gap:38px; padding:12px 0; }
+#touch-ctrl button{
+  background:#2f7bff; color:white; border:none; border-radius:50%;
+  width:64px; height:64px; font-size:24px; box-shadow:0 10px 24px rgba(47,123,255,.35);
+}
+@media (min-width:900px){ #touch-ctrl{ display:none } }
 
 /* ====== КОНТАКТЫ ====== */
 form.contact{ display:grid; gap:12px }
@@ -200,12 +229,9 @@ footer{
     </div>
     <div class="card photo">
       <div class="avatar">
-        <div>
-          <strong style="font-size:18px">Здесь будет твоё фото</strong>
-          <div style="color:var(--muted); font-size:14px; margin-top:6px">
-            (добавим позже — квадрат 800×800)
-          </div>
-        </div>
+        <!-- Залей свой файл как avatar.jpg в корень репозитория -->
+        <img src="avatar.jpg" alt="Vlad Pershin"
+             onerror="this.closest('.avatar').innerHTML='<div><strong style=&quot;font-size:18px&quot;>Добавь avatar.jpg</strong><div style=&quot;color:var(--muted); font-size:14px; margin-top:6px&quot;>(квадрат 800×800)</div></div>'">
       </div>
     </div>
   </section>
@@ -249,29 +275,34 @@ footer{
 
   <!-- ИИ-ПЕСОЧНИЦА -->
   <section class="section" id="ai">
-    <h2>ИИ-песочница (прототип)</h2>
+    <h2>ИИ-песочница</h2>
     <div class="grid">
       <div class="tile full" id="ai-box">
         <div class="panel">
           <header>
             <strong>🔍 Поисковая система ИИ</strong>
-            <span class="note" style="margin-left:8px">— сейчас офлайн-заглушка. Позже подключим бэкенд (LM Studio/бот).</span>
+            <span class="note" style="margin-left:8px">Подключено к Hugging Face Space.</span>
           </header>
+
           <div class="io">
             <div id="ai-in">
               <label for="q">Запрос</label>
               <textarea id="q" placeholder="Например: «Как подключить локальную модель к Telegram-боту?»"></textarea>
               <div class="row">
-                <button class="btn" id="ask">Смоделировать ответ</button>
+                <button class="btn" id="ask">Спросить</button>
                 <button class="btn ghost" id="clear">Очистить</button>
               </div>
-              <p class="note" style="margin-top:10px">Позже заменим на реальный API: LM Studio (`/v1/chat/completions`) или твой backend (FastAPI).</p>
+              <p class="note" style="margin-top:10px">
+                Поддерживает ```кодовые блоки``` — они подсветятся автоматически.
+              </p>
             </div>
+
             <div id="ai-out">
-              <label>Ответ</label>
-              <div id="answer" class="mono" style="min-height:180px; background:#0e1522; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px"></div>
+              <label>Диалог</label>
+              <div id="thread" aria-live="polite" aria-busy="false"></div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -284,10 +315,14 @@ footer{
       <div class="tile full">
         <div class="panel">
           <div id="game-ui">
-            <div class="note">Управление: ⬅️ ➡️ | цель — избегать падающих квадратиков</div>
-            <div class="note">Счёт: <b id="score">0</b></div>
+            <div class="note">Управление: ⬅️ ➡️ (или кнопки ниже)</div>
+            <div class="note">Счёт: <b id="score">0</b> • Рекорд: <b id="best">0</b> • Последний: <b id="last">0</b></div>
           </div>
           <canvas id="game-canvas" width="1200" height="420" aria-label="mini-game canvas"></canvas>
+          <div id="touch-ctrl">
+            <button id="left">⬅️</button>
+            <button id="right">➡️</button>
+          </div>
         </div>
       </div>
     </div>
@@ -349,8 +384,7 @@ burger?.addEventListener('click', ()=> {
     h = stars.height= glow.height = Math.floor(innerHeight*dpr);
     stars.style.width = glow.style.width = innerWidth+'px';
     stars.style.height= glow.style.height= innerHeight+'px';
-    spawn();
-    drawGlow();
+    spawn(); drawGlow();
   }
   function drawGlow(){
     cg.clearRect(0,0,w,h);
@@ -361,102 +395,16 @@ burger?.addEventListener('click', ()=> {
     cg.fillStyle=g; cg.fillRect(0,0,w,h);
   }
   function rnd(a,b){ return Math.random()*(b-a)+a }
-  function spawn(){
-    P=[];
-    for(let i=0;i<N;i++){
-      P.push({x:rnd(0,w), y:rnd(0,h), r:rnd(0.6,2.2), a:rnd(.2,.9), vx:rnd(-.05,.05), vy:rnd(.05,.25)});
-    }
-  }
+  function spawn(){ P=[]; for(let i=0;i<N;i++) P.push({x:rnd(0,w), y:rnd(0,h), r:rnd(.6,2.2), a:rnd(.2,.9), vx:rnd(-.05,.05), vy:rnd(.05,.25)}); }
   function tick(){
     cs.clearRect(0,0,w,h);
     for(const p of P){
       p.x+=p.vx; p.y+=p.vy; if(p.y>h){p.y=-10; p.x=rnd(0,w)}
-      cs.globalAlpha=p.a;
-      cs.fillStyle='#eaf1ff';
-      cs.fillRect(p.x,p.y,p.r,p.r);
+      cs.globalAlpha=p.a; cs.fillStyle='#eaf1ff'; cs.fillRect(p.x,p.y,p.r,p.r);
     }
     requestAnimationFrame(tick);
   }
   addEventListener('resize',resize); resize(); tick();
-})();
-
-/* ====== ИИ-песочница (заглушка) ====== */
-(function(){
-  const ask = document.getElementById('ask');
-  const clr = document.getElementById('clear');
-  const q = document.getElementById('q');
-  const out = document.getElementById('answer');
-  const templates = [
-`План интеграции:
-1) LM Studio локально → включить API на http://127.0.0.1:1234/v1
-2) Бэкенд FastAPI: /chat, /search, очередь задач
-3) Telegram-бот: python-telegram-bot; хранить токены в .env
-4) Генерация изображений: мост к SD WebUI (HTTP)`,
-`Mac M1:
-• Включить MPS (GPU)
-• SDXL: 640×640, 18–24 steps, CFG≈6–7
-• Для скорости — SD1.5 (Juggernaut v8 / Realistic Vision)`,
-`Советы по подсказкам:
-• Системный промпт: стиль, роль
-• Сохраняй контекст последних 8–10 сообщений
-• Логи → улучшение промптов`
-  ];
-  function fakeAnswer(text){
-    const i = Math.floor(Math.random()*templates.length);
-    return `Запрос: ${text.trim()}\n\n${templates[i]}`;
-  }
-  ask.onclick = ()=>{
-    if(!q.value.trim()){ out.textContent='Напиши запрос — я сгенерирую черновой ответ. Позже подключим настоящий API.'; return; }
-    out.textContent='Думаю...';
-    setTimeout(()=> out.textContent = fakeAnswer(q.value), 450);
-  };
-  clr.onclick = ()=>{ q.value=''; out.textContent=''; };
-})();
-
-/* ====== Мини-игра ====== */
-(function(){
-  const cnv = document.getElementById('game-canvas');
-  const ctx = cnv.getContext('2d');
-  const scoreEl = document.getElementById('score');
-  let w=cnv.width, h=cnv.height;
-  const player = { x:w/2, y:h-50, r:14, speed:5 };
-  let keys=new Set(), blocks=[], score=0, alive=true, lastSpawn=0;
-
-  addEventListener('keydown', e=> keys.add(e.key));
-  addEventListener('keyup', e=> keys.delete(e.key));
-
-  function spawn(){
-    const s = 18 + Math.random()*18;
-    blocks.push({ x: Math.random()*(w-s*2)+s, y:-s, s, vy:1.4+Math.random()*2.4,
-      color: Math.random()<.15 ? '#f4c542' : 'rgba(47,123,255,.85)' });
-  }
-  function reset(){ blocks=[]; score=0; alive=true; player.x=w/2; player.y=h-50; }
-  function loop(ts){
-    if(!alive){
-      ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,w,h);
-      ctx.fillStyle='#fff'; ctx.font='700 26px Inter';
-      ctx.fillText('Игра окончена! Нажми R для рестарта', 28, 50);
-      requestAnimationFrame(loop); return;
-    }
-    ctx.clearRect(0,0,w,h);
-    if(keys.has('ArrowLeft')) player.x-=player.speed;
-    if(keys.has('ArrowRight')) player.x+=player.speed;
-    player.x=Math.max(player.r, Math.min(w-player.r, player.x));
-    if(ts-lastSpawn>450){ spawn(); lastSpawn=ts; }
-
-    for(const b of blocks){
-      b.y += b.vy;
-      ctx.fillStyle=b.color; ctx.fillRect(b.x-b.s, b.y-b.s, b.s*2, b.s*2);
-      const dx=Math.abs(player.x-b.x), dy=Math.abs(player.y-b.y);
-      if(dx<player.r+b.s && dy<player.r+b.s){ alive=false; }
-    }
-    blocks = blocks.filter(b=> b.y<h+b.s);
-    score += .5; scoreEl.textContent = Math.floor(score);
-    ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI*2); ctx.fillStyle='#00d4ff'; ctx.fill();
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='r') reset(); });
 })();
 
 /* ====== Контактная форма (mailto) ====== */
@@ -469,10 +417,208 @@ burger?.addEventListener('click', ()=> {
     const email=document.getElementById('email').value.trim();
     const msg=document.getElementById('msg').value.trim();
     if(!name||!email||!msg){ st.textContent='Заполни все поля'; st.className='error'; return; }
-    const mailto = `mailto:Vladender218@gmail.com?subject=Сообщение с сайта от ${encodeURIComponent(name)}&body=${encodeURIComponent(msg+'\n\nКонтакт: '+email)}`;
+    const mailto=`mailto:Vladender218@gmail.com?subject=Сообщение с сайта от ${encodeURIComponent(name)}&body=${encodeURIComponent(msg+'\n\nКонтакт: '+email)}`;
     window.location.href=mailto; st.textContent='Открываю почтовый клиент…'; st.className='success';
   });
   document.getElementById('year').textContent = new Date().getFullYear();
+})();
+
+/* ====== ИИ-песочница: чат + подсветка кода + Space ====== */
+const SPACE_RUNTIME = "https://vlad218-vlad-ai-bot.hf.space"; // твой рантайм HF Space
+const thread = document.getElementById('thread');
+const askBtn = document.getElementById('ask');
+const clearBtn = document.getElementById('clear');
+
+function addBubble(role, htmlOrText, {typing=false}={}){
+  const row = document.createElement('div');
+  row.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  if (typing){
+    bubble.innerHTML = `<span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>`;
+  } else {
+    bubble.innerHTML = htmlOrText;
+  }
+  row.appendChild(bubble);
+  thread.appendChild(row);
+  thread.scrollTop = thread.scrollHeight;
+  return bubble;
+}
+
+// простой Markdown-lite → HTML (только ```код```)
+function fmtMarkdown(text){
+  // экранируем
+  const esc = s => s.replace(/[&<>]/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m]));
+  // разбираем тройные бэктики
+  const parts = String(text).split(/```/g);
+  let html = "";
+  for (let i=0;i<parts.length;i++){
+    if (i % 2 === 0){
+      html += esc(parts[i]).replace(/\n/g,'<br>');
+    } else {
+      // может быть lang\ncode
+      const firstNl = parts[i].indexOf('\n');
+      let lang = 'plaintext', code = parts[i];
+      if (firstNl > -1){
+        lang = parts[i].slice(0, firstNl).trim() || 'plaintext';
+        code = parts[i].slice(firstNl+1);
+      }
+      html += `<pre><code class="language-${lang}">${esc(code)}</code></pre>`;
+    }
+  }
+  return html;
+}
+
+async function askModel(q){
+  // 1) Gradio /run/predict
+  try{
+    const res = await fetch(`${SPACE_RUNTIME}/run/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: [q] })
+    });
+    if (res.ok){
+      const p = await res.json();
+      // разные шаблоны: {data:[text]} или подобное
+      const text = (p?.data?.[0] ?? p?.data ?? p?.text ?? "");
+      return String(text || "");
+    }
+  }catch{}
+  // 2) Старый /api/predict
+  try{
+    const res = await fetch(`${SPACE_RUNTIME}/api/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: [q] })
+    });
+    if (res.ok){
+      const p = await res.json();
+      const text = (p?.data?.[0] ?? p?.data ?? p?.text ?? "");
+      return String(text || "");
+    }
+  }catch{}
+  // 3) Если используешь Cloudflare Worker — можно дополнить сюда свой URL
+  // throw:
+  throw new Error("Space недоступен (CORS/временно оффлайн).");
+}
+
+askBtn.addEventListener("click", async () => {
+  const qEl = document.getElementById('q');
+  const q = qEl.value.trim();
+  if (!q) return;
+
+  addBubble('user', q);
+  const botBubble = addBubble('bot', '', {typing:true});
+  askBtn.disabled = true; clearBtn.disabled = true;
+
+  try{
+    const text = await askModel(q);
+    // форматируем и подсвечиваем
+    botBubble.innerHTML = fmtMarkdown(text || "Пустой ответ.");
+    // подсветить все <code>
+    botBubble.querySelectorAll('pre code').forEach(el => { try{ hljs.highlightElement(el); }catch{} });
+  }catch(err){
+    botBubble.innerHTML = "⚠️ " + (err?.message || "Ошибка запроса");
+  }finally{
+    askBtn.disabled = false; clearBtn.disabled = false;
+    thread.scrollTop = thread.scrollHeight;
+  }
+});
+
+clearBtn.addEventListener("click", () => {
+  document.getElementById("q").value = "";
+  thread.innerHTML = "";
+});
+
+/* ====== Мини-игра (апгрейд) ====== */
+(function(){
+  const cnv = document.getElementById('game-canvas');
+  const ctx = cnv.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const lastEl = document.getElementById('last');
+  const leftBtn = document.getElementById('left');
+  const rightBtn = document.getElementById('right');
+
+  // адаптивный канвас с ретиной
+  const parent = cnv.parentElement;
+  function fitCanvas(){
+    const w = parent.clientWidth;
+    const h = Math.max(320, Math.round(w * 0.35));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cnv.style.width = w + "px"; cnv.style.height = h + "px";
+    cnv.width = Math.floor(w * dpr); cnv.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  fitCanvas(); addEventListener('resize', fitCanvas);
+
+  let W = ()=> cnv.clientWidth, H = ()=> cnv.clientHeight;
+  const player = { x: W()/2, y: H()-40, r: 14, speed: 6 };
+  let keys=new Set(), blocks=[], score=0, alive=true, lastSpawn=0;
+  let best = +localStorage.getItem('bestScore') || 0;
+  bestEl.textContent = best;
+  lastEl.textContent = localStorage.getItem('lastScore') || 0;
+
+  function spawn(){
+    const speedScale = 1 + Math.min(score/250, 1.5);          // ускорение со временем
+    const s = 14 + Math.random()*26;                          // разные размеры
+    const baseVy = 1.6 + Math.random()*2.7;
+    blocks.push({ x: Math.random()*(W()-s*2)+s, y: -s, s, vy: baseVy * speedScale });
+  }
+  function reset(){
+    localStorage.setItem('lastScore', Math.floor(score));
+    if (score > best){ best = Math.floor(score); localStorage.setItem('bestScore', best); }
+    bestEl.textContent = best; lastEl.textContent = Math.floor(score);
+    blocks=[]; score=0; alive=true; player.x = W()/2; player.y = H()-40;
+  }
+
+  function loop(ts){
+    if(!alive){
+      ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,W(),H());
+      ctx.fillStyle='#fff'; ctx.font='700 22px Inter';
+      ctx.fillText('Игра окончена! Нажми R для рестарта', 24, 50);
+      requestAnimationFrame(loop); return;
+    }
+    ctx.clearRect(0,0,W(),H());
+
+    // управление
+    const px = Math.max(player.r, Math.min(W()-player.r,
+      player.x + (keys.has('ArrowRight')?player.speed:0) - (keys.has('ArrowLeft')?player.speed:0)));
+    player.x = px;
+
+    // спавн
+    if(ts-lastSpawn > Math.max(140, 550 - score*2)){ spawn(); lastSpawn = ts; }
+
+    // блоки и коллизии
+    for(const b of blocks){
+      b.y += b.vy;
+      ctx.fillStyle = b.s > 28 ? '#f4c542' : 'rgba(47,123,255,.85)';
+      ctx.fillRect(b.x-b.s, b.y-b.s, b.s*2, b.s*2);
+      const dx = Math.abs(player.x-b.x), dy = Math.abs(player.y-b.y);
+      if(dx < player.r + b.s && dy < player.r + b.s){ alive=false; }
+    }
+    blocks = blocks.filter(b => b.y < H()+b.s);
+
+    // очки и игрок
+    score += .5; scoreEl.textContent = Math.floor(score);
+    ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI*2); ctx.fillStyle='#00d4ff'; ctx.fill();
+
+    requestAnimationFrame(loop);
+  }
+
+  addEventListener('keydown', e=> keys.add(e.key));
+  addEventListener('keyup', e=> keys.delete(e.key));
+  addEventListener('keydown', e=>{ if(e.key.toLowerCase()==='r') reset(); });
+
+  // мобильные кнопки
+  leftBtn?.addEventListener('touchstart', ()=> keys.add('ArrowLeft'));
+  leftBtn?.addEventListener('touchend',   ()=> keys.delete('ArrowLeft'));
+  rightBtn?.addEventListener('touchstart',()=> keys.add('ArrowRight'));
+  rightBtn?.addEventListener('touchend',  ()=> keys.delete('ArrowRight'));
+  leftBtn?.addEventListener('click', ()=> { player.x -= player.speed*2; });
+  rightBtn?.addEventListener('click',()=> { player.x += player.speed*2; });
+
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
